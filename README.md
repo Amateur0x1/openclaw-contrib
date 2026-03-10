@@ -8,6 +8,8 @@ A skill for contributing code, creating Issues and PRs to OpenClaw.
 - Create Issues to report problems
 - Create Pull Requests
 - Contribute new features
+- Find and evaluate issues
+- Analyze issue complexity and value
 - Test modifications locally
 
 ## Quick Start
@@ -100,6 +102,31 @@ Closes #41686
 | `feat:` | New feature |
 | `docs:` | Documentation |
 | `chore:` | Miscellaneous |
+
+## Finding Good Issues
+
+```bash
+# Good first issues
+gh issue list --repo openclaw/openclaw --label "good first issue" --state open
+
+# Help wanted
+gh issue list --repo openclaw/openclaw --label "help wanted" --state open
+
+# Unassigned issues
+gh issue list --repo openclaw/openclaw --state open --assignee "none"
+
+# View issue details
+gh issue view 41685 --repo openclaw/openclaw
+```
+
+### Issue Value & Difficulty
+
+| Value | Description | Difficulty | Description |
+|-------|-------------|------------|-------------|
+| High | Core functionality | High | Deep codebase knowledge needed |
+| Medium | Some users affected | Medium | Moderate changes |
+| Low | Minor issue | Low | Simple, isolated fix |
+| - | - | Beginner | First contribution friendly |
 
 ## Structure
 

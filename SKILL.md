@@ -9,12 +9,74 @@ Use this skill when you need to:
 - Create Issues to report problems
 - Create Pull Requests
 - Contribute new features
+- Find and evaluate issues to work on
+- Analyze issue complexity and value
 
 ---
 
 ## Workflow
 
-### 1. Create Issue
+### 1. Find and Evaluate Issues
+
+```bash
+# Search for issues
+gh issue list --repo openclaw/openclaw --search "bug" --limit 20
+
+# List issues by label
+gh issue list --repo openclaw/openclaw --label "bug" --limit 10
+gh issue list --repo openclaw/openclaw --label "good first issue" --limit 10
+gh issue list --repo openclaw/openclaw --label "help wanted" --limit 10
+```
+
+#### Issue Value and Difficulty Analysis
+
+When evaluating an issue, consider:
+
+**Value (Impact):**
+| Level | Description |
+|-------|-------------|
+| High | Affects many users, core functionality broken |
+| Medium | Some users affected, workaround exists |
+| Low | Minor issue, cosmetic or edge case |
+
+**Difficulty (Complexity):**
+| Level | Description |
+|-------|-------------|
+| High | Requires deep codebase understanding, multi-component changes |
+| Medium | Moderate changes, some component knowledge needed |
+| Low | Simple fix, well-isolated, good for beginners |
+| Beginner | Perfect for first contribution |
+
+**Labels to look for:**
+| Label | Value | Difficulty |
+|-------|-------|------------|
+| `bug` | Medium-High | Medium |
+| `good first issue` | Any | Beginner |
+| `help wanted` | Any | Any |
+| `feature` | High | Medium-High |
+| `documentation` | Low-Medium | Low |
+| `refactor` | Medium | Medium-High |
+
+#### Evaluate Issue Commands
+
+```bash
+# View issue details
+gh issue view 41685 --repo openclaw/openclaw
+
+# View issue comments (for context)
+gh issue view 41685 --repo openclaw/openclaw --comments
+
+# Check related PRs
+gh issue view 41685 --repo openclaw/openclaw --json timeline
+
+# Search issues with specific keywords
+gh issue list --repo openclaw/openclaw --search "title:fix" --limit 10
+
+# Issues with no assignee (available)
+gh issue list --repo openclaw/openclaw --state open --assignee "none" --limit 20
+```
+
+### 2. Create Issue
 
 ```bash
 gh issue create --title "[Bug]: Issue title" \
@@ -38,7 +100,7 @@ gh issue create --title "[Bug]: Issue title" \
   --repo openclaw/openclaw
 ```
 
-### 2. Create Fix Branch
+### 3. Create Fix Branch
 
 ```bash
 cd ~/self/openclaw
@@ -53,7 +115,7 @@ git fetch upstream
 git checkout -b fix/issue-XXXXX-description upstream/main
 ```
 
-### 3. Make Changes and Commit
+### 4. Make Changes and Commit
 
 ```bash
 git add .
@@ -66,7 +128,7 @@ What was fixed
 - Specific changes"
 ```
 
-### 4. Local Testing
+### 5. Local Testing
 
 Before submitting PR, test locally with `openclaw link`:
 
@@ -87,7 +149,7 @@ openclaw gateway restart
 openclaw link --unlink
 ```
 
-### 5. Create PR
+### 6. Create PR
 
 ```bash
 # Push to fork
@@ -110,6 +172,40 @@ Closes #XXXXX" \
   --head your-fork:branch-name \
   --repo openclaw/openclaw
 ```
+
+---
+
+## Finding Good Issues to Work On
+
+### Recommended Search
+
+```bash
+# Good first issues (beginner friendly)
+gh issue list --repo openclaw/openclaw --label "good first issue" --state open
+
+# Help wanted (needs contribution)
+gh issue list --repo openclaw/openclaw --label "help wanted" --state open
+
+# Bug issues
+gh issue list --repo openclaw/openclaw --label "bug" --state open
+
+# Recent issues
+gh issue list --repo openclaw/openclaw --state open --limit 20 --sort created --direction desc
+
+# Unassigned issues
+gh issue list --repo openclaw/openclaw --state open --assignee "none"
+```
+
+### Issue Evaluation Checklist
+
+When choosing an issue, evaluate:
+
+- [ ] **Do I understand the problem?** Read the issue twice
+- [ ] **Can I reproduce it?** Try to understand the steps
+- [ ] **Is it still relevant?** Check for duplicates or already fixed
+- [ ] **Do I have the environment?** Required tools, access, etc.
+- [ ] **Is the scope manageable?** Avoid "big refactor" issues for first contribution
+- [ ] **Are there any PRs already?** Check if someone is already working on it
 
 ---
 
@@ -234,3 +330,4 @@ Potential impact on existing functionality
 4. **Ensure local code syncs with upstream** - Rebase main before submitting
 5. **Test before submitting PR** - Use openclaw link for local testing
 6. **Keep PR concise** - Single responsibility, one fix per PR
+7. **Start small** - Choose beginner/low difficulty issues for first contributions

@@ -8,6 +8,8 @@
 - 创建 Issue 报告问题
 - 创建 Pull Request
 - 贡献新功能
+- 寻找和评估 Issue
+- 分析 Issue 价值和难度
 - 本地测试修改
 
 ## 快速开始
@@ -100,6 +102,31 @@ Closes #41686
 | `feat:` | 新功能 |
 | `docs:` | 文档更新 |
 | `chore:` | 杂项修改 |
+
+## 寻找合适的 Issue
+
+```bash
+# Good first issues（适合初学者）
+gh issue list --repo openclaw/openclaw --label "good first issue" --state open
+
+# Help wanted
+gh issue list --repo openclaw/openclaw --label "help wanted" --state open
+
+# 未分配的 Issue
+gh issue list --repo openclaw/openclaw --state open --assignee "none"
+
+# 查看 Issue 详情
+gh issue view 41685 --repo openclaw/openclaw
+```
+
+### Issue 价值与难度
+
+| 价值 | 说明 | 难度 | 说明 |
+|------|------|------|------|
+| High | 核心功能 | High | 需要深入了解代码库 |
+| Medium | 部分用户受影响 | Medium | 中等修改 |
+| Low | 小问题 | Low | 简单、隔离的修复 |
+| - | - | Beginner | 适合首次贡献 |
 
 ## 结构
 
