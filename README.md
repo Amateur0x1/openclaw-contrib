@@ -1,22 +1,16 @@
-# OpenClaw Contrib | OpenClaw 代码贡献工具
+# OpenClaw Contrib
 
 A skill for contributing code, creating Issues and PRs to OpenClaw.
 
-用于向 OpenClaw 贡献代码、创建 Issue 和 PR 的技能工具集。
+## Features
 
----
+- Submit bug fixes to OpenClaw
+- Create Issues to report problems
+- Create Pull Requests
+- Contribute new features
+- Test modifications locally
 
-## Features | 功能
-
-- Submit bug fixes to OpenClaw | 向 OpenClaw 提交代码修复 bug
-- Create Issues to report problems | 创建 Issue 报告问题
-- Create Pull Requests | 创建 Pull Request
-- Contribute new features | 贡献新功能
-- Test modifications locally | 本地测试修改
-
----
-
-## Quick Start | 快速开始
+## Quick Start
 
 ### 1. Create Issue
 
@@ -33,7 +27,7 @@ git pull origin main
 git checkout -b fix/issue-XXXXX-description
 ```
 
-### 3. Local Testing | 本地测试
+### 3. Local Testing
 
 ```bash
 # Build project
@@ -61,9 +55,7 @@ git push -u your-fork branch-name
 gh pr create --title "fix: Fix title" --body "..." --repo openclaw/openclaw
 ```
 
----
-
-## Local Testing | 本地测试
+## Local Testing
 
 Use `openclaw link` for local testing:
 
@@ -84,22 +76,19 @@ openclaw gateway restart
 openclaw link --unlink
 ```
 
----
+## Contribution Guidelines
 
-## Contribution Guidelines | 贡献规范
+### Language
+- **Issue and PR must use English**
 
-### Language | 语言
-- **Issue and PR must use English** | **Issue 和 PR 必须使用英文**
-
-### PR Issue Association | PR 与 Issue 关联
+### PR Issue Association
 Use `Closes #XXXXX` to reference issues:
-
 ```
 Closes #41685
 Closes #41686
 ```
 
-### Commit Message Format | 提交信息格式
+### Commit Message Format
 
 ```
 <type>: <subject>
@@ -112,20 +101,17 @@ Closes #41686
 | `docs:` | Documentation |
 | `chore:` | Miscellaneous |
 
----
-
-## Structure | 结构
+## Structure
 
 ```
 .
-├── SKILL.md    # Skill definition (English only)
-├── README.md   # This file (Chinese & English)
-└── .git/       # Git repository
+├── SKILL.md      # Skill definition (English only)
+├── README.md     # English version
+├── README-zh.md  # Chinese version
+└── .git/         # Git repository
 ```
 
----
-
-## Related Links | 相关链接
+## Related Links
 
 - [OpenClaw GitHub](https://github.com/openclaw/openclaw)
 - [OpenClaw Docs](https://docs.openclaw.ai)
